@@ -10,12 +10,22 @@ void setup() {
   pinMode(buzzerPin, OUTPUT);
 }
 
+
 void loop() {
   const int moistureReading = analogRead(sensorPin);
   const bool isDry = moistureReading < dryThreshold;
-  digitalWrite(buzzerPin, isDry ? HIGH : LOW);
-  // Simulated LCD output; no external LCD library or hardware is required.
+
+  if (isDry) {
+    digitalWrite(buzzerPin, HIGH);
+    delay(200);
+    digitalWrite(buzzerPin, LOW);
+    delay(300);
+  } else {
+    digitalWrite(buzzerPin, LOW);
+    delay(500);
+  }
+
   Serial.print("[LCD] ");
   Serial.println(isDry ? "DRY SOIL" : "SOIL OK");
-  delay(500);
 }
+
